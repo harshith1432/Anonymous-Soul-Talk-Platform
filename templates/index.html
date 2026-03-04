@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulConnect - Anonymous Conversation Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-tab.active {
+            color: var(--text-main);
+            border-bottom: 2px solid var(--primary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="center-body">
+    <div class="glass-panel login-container">
+        <div class="logo-area">
+            <h1>SoulConnect</h1>
+            <p>Talk freely, securely, and anonymously.</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tabSignup">Sign Up</button>
+            <button class="auth-tab" id="tabLogin">Login</button>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regUsername">Anonymous Username (or Email)</label>
+                <input type="text" id="regUsername" required placeholder="Choose a username or email">
+            </div>
+            <div class="form-group">
+                <label for="gender">I am a</label>
+                <select id="gender" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="Boy">Boy</option>
+                    <option value="Girl">Girl</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="language">Mother Tongue</label>
+                <select id="language" required>
+                    <option value="" disabled selected>Select Language</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Marathi">Marathi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Create Password</label>
+                <input type="password" id="regPassword" required placeholder="To recover your account">
+            </div>
+
+            <button type="submit" class="btn-primary" id="joinBtn">
+                <span id="btnText">Enter Anonymously</span>
+                <span class="loader hidden" id="btnLoader"></span>
+            </button>
+        </form>
+
+        <form id="loginForm" class="hidden">
+            <div class="form-group">
+                <label for="loginUsername">Anonymous Username</label>
+                <input type="text" id="loginUsername" required placeholder="e.g. Soul_12345">
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Your password">
+            </div>
+
+            <button type="submit" class="btn-primary" id="loginBtn">
+                <span id="loginBtnText">Login</span>
+                <span class="loader hidden" id="loginBtnLoader"></span>
+            </button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulConnect - Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Phosphor Icons for modern UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body class="chat-body">
+    <div class="app-container glass-panel">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SoulConnect</h2>
+                <div class="user-profile" id="myProfile">
+                    <div class="avatar my-avatar">Me</div>
+                    <div class="user-info">
+                        <span class="username" id="myName">Loading...</span>
+                        <span class="status-indicator online">Online</span>
+                    </div>
+                    <button class="icon-btn" id="logoutBtn" title="Logout"><i class="ph ph-sign-out"></i></button>
+                </div>
+            </div>
+
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-target="active-chats">Chats</button>
+                <button class="tab-btn" data-target="recommended">Discover</button>
+            </div>
+
+            <div class="user-list-container">
+                <ul class="user-list" id="active-chats">
+                    <div class="empty-state">No active chats. Check Discover!</div>
+                </ul>
+                <ul class="user-list hidden" id="recommended">
+                    <div class="loader-container"><span class="loader"></span></div>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area" id="chatArea">
+            <div class="chat-empty-state" id="noChatSelected">
+                <i class="ph ph-chats-teardrop icon-large"></i>
+                <h3>Select a conversation</h3>
+                <p>Choose someone from your active chats or discover new people.</p>
+            </div>
+
+            <div class="chat-interface hidden" id="chatInterface">
+                <header class="chat-header">
+                    <div class="chat-user-info">
+                        <button class="icon-btn mobile-back" id="backBtn"><i class="ph ph-caret-left"></i></button>
+                        <div class="avatar" id="chatAvatar">U</div>
+                        <div>
+                            <h3 id="chatUsername">Anonymous</h3>
+                            <span class="typing-indicator hidden" id="typingIndicator">typing...</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="icon-btn danger-text" id="reportBtn" title="Report"><i
+                                class="ph ph-warning-circle"></i></button>
+                        <button class="icon-btn danger-text" id="blockBtn" title="Block"><i
+                                class="ph ph-prohibit"></i></button>
+                    </div>
+                </header>
+
+                <div class="message-list" id="messageList">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <footer class="chat-input-area">
+                    <form id="messageForm">
+                        <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                        <button type="submit" class="icon-btn send-btn"><i class="ph ph-paper-plane-right"></i></button>
+                    </form>
+                </footer>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="reportModal">
+        <div class="modal-content glass-panel">
+            <h3>Report User</h3>
+            <p>Why are you reporting this user?</p>
+            <select id="reportReason">
+                <option value="Spam">Spam</option>
+                <option value="Inappropriate Behavior">Inappropriate Behavior</option>
+                <option value="Harassment">Harassment</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelReport">Cancel</button>
+                <button class="btn-danger" id="confirmReport">Submit Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Context Menu -->
+    <div class="context-menu hidden" id="messageContextMenu">
+        <div class="reaction-bar">
+            <span class="reaction">👍</span>
+            <span class="reaction">❤️</span>
+            <span class="reaction">😂</span>
+            <span class="reaction">😮</span>
+            <span class="reaction">😢</span>
+            <span class="reaction">🙏</span>
+            <span class="reaction add-reaction"><i class="ph ph-plus"></i></span>
+        </div>
+        <ul class="context-menu-list">
+            <li class="context-menu-item"><i class="ph ph-info"></i> Message info</li>
+            <li class="context-menu-item"><i class="ph ph-arrow-u-down-left"></i> Reply</li>
+            <li class="context-menu-item" id="copyMsgBtn"><i class="ph ph-copy"></i> Copy</li>
+            <li class="context-menu-item"><i class="ph ph-share-network"></i> Forward</li>
+            <li class="context-menu-item"><i class="ph ph-push-pin"></i> Pin</li>
+            <li class="context-menu-item"><i class="ph ph-star"></i> Star</li>
+            <div class="context-menu-divider"></div>
+            <li class="context-menu-item"><i class="ph ph-check-square"></i> Select</li>
+            <li class="context-menu-item danger-text" id="deleteMsgBtn"><i class="ph ph-trash"></i> Delete</li>
+        </ul>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+
+</html>
