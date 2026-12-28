@@ -1,5 +1,7 @@
 # SoulConnect – Anonymous Conversation Platform
 
+[![CI](https://github.com/harshith1432/Anonymous-Soul-Talk-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Anonymous-Soul-Talk-Platform/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 SoulConnect is a fully anonymous, production-ready conversation platform built with a modern Glassmorphism UI, Python Flask, and PostgreSQL. It is designed for individuals who fear social judgment, allowing them to communicate freely and safely without revealing their true identities.
 
 ---
